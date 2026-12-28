@@ -80,7 +80,7 @@ dl { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(26px, 4vh,
 dt { font-size: clamp(1.15rem, 1.7vw, 1.6rem); font-weight: 700; letter-spacing: -0.025em; line-height: 1.2; }
 dd { margin-top: 8px; color: var(--soft); max-width: 28em; }
 
-.end .panel-in { align-items: center; text-align: center; justify-content: flex-end; padding-bottom: clamp(40px, 7vh, 80px); }
+.end .panel-in { align-items: center; text-align: center; justify-content: flex-end; padding-bottom: clamp(80px, 13vh, 130px); }
 .end .panel-in > * { max-width: 46rem; }
 .end h2 { font-size: clamp(2.3rem, 4.4vw, 4.4rem); }
 .end .panel-in > p { max-width: 38rem; margin-top: 18px; font-size: clamp(1.02rem, 1.25vw, 1.18rem); }
@@ -96,7 +96,7 @@ dd { margin-top: 8px; color: var(--soft); max-width: 28em; }
 .tag span { font-size: 0.95rem; }
 .tag em { font-style: normal; color: var(--muted); margin-left: 8px; }
 
-.footer { position: relative; z-index: 3; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 30px; padding: 22px var(--pad); border-top: 1px solid var(--line); background: var(--bg); color: var(--muted); font-size: 0.88rem; }
+.end .footer { position: absolute; inset: auto 0 0; max-width: none; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 30px; padding: 16px var(--pad); border-top: 1px solid var(--line); color: var(--muted); font-size: 0.85rem; text-align: left; }
 
 /* Тень под текстом, чтобы кубики не мешали читать */
 @media (min-aspect-ratio: 9/10) {
@@ -139,6 +139,11 @@ dd { margin-top: 8px; color: var(--soft); max-width: 28em; }
   .tag b { font-size: 1rem; }
   .tag span { font-size: 0.86rem; }
 }
+@media (max-aspect-ratio: 9/10) {
+  .end .panel-in { padding-bottom: 104px; }
+  .end .footer { font-size: 0.78rem; padding-block: 12px; }
+}
+
 /* Невысокие телефоны: сцене нужно место над текстом */
 @media (max-height: 720px) and (max-aspect-ratio: 9/10) {
   h1, .h1-tk { font-size: 14.5vw; }
@@ -149,17 +154,21 @@ dd { margin-top: 8px; color: var(--soft); max-width: 28em; }
   .panel .now, .hero .button:not(.primary), .end .button[href^='tel'] { display: none; }
   .actions, .end .actions { margin-top: 16px; }
   .panel-in, .right .panel-in { padding-bottom: 22px; }
+  .end .panel-in { padding-bottom: 102px; }
   .wide .panel-in { padding-top: 70px; }
   dl { gap: 12px 16px; margin-top: 16px; }
   dd { font-size: 0.85rem; line-height: 1.38; }
 }
-@media (max-height: 640px) and (min-aspect-ratio: 9/10) {
+@media (max-height: 700px) and (min-aspect-ratio: 9/10) {
   h1, .h1-tk { font-size: min(8vw, 19vh); }
   h2 { font-size: min(5vw, 12vh); }
   .panel-in { padding-block: 70px 24px; }
   .wide .panel-in { padding-top: 74px; }
   .panel p, .steps li, dd { font-size: 0.98rem; }
   .actions { margin-top: 18px; }
+  .end .actions { margin-top: 16px; }
+  .end .panel-in { padding-bottom: 74px; }
+  .end .panel-in > p { margin-top: 10px; }
 }
 @media (max-height: 480px) and (min-aspect-ratio: 9/10) {
   .panel .now, .end .panel-in > p:not(.links) { display: none; }

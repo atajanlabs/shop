@@ -85,10 +85,10 @@ const page = (c) => `<!doctype html>
           <p>${c.end[1]}</p>
           <div class="actions"><a class="button primary" href="${contacts.telegram}" ${ext}>${c.write}</a><a class="button" href="${contacts.whatsapp}" ${ext}>WhatsApp</a><a class="button" href="tel:${contacts.tel}">${contacts.phone}</a></div>
           <p class="links"><a href="mailto:${contacts.email}">${contacts.email}</a><a href="https://atajan.org${c.lang === 'tk' ? '/tk/' : '/'}">${c.works} ${arrow}</a></p>
+          <footer class="footer"><span>© 2026 ${c.owner}</span><span>${c.note}</span></footer>
         </div>
       </section>
     </main>
-    <footer class="footer"><span>© 2026 ${c.owner}</span><span>${c.note}</span></footer>
     <script type="application/json" id="scene-data">${JSON.stringify({ bubbles: c.bubbles, screens: [0, 1, 2, 3].map((n) => `/screens/${c.lang}-${n}.webp`) }).replaceAll('<', '\\u003c')}</script>
   </body>
 </html>
